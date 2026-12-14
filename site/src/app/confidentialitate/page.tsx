@@ -68,7 +68,8 @@ export default function PrivacyPage() {
             <li>pentru a vă răspunde și a pregăti comanda, la cererea dumneavoastră;</li>
             <li>pentru a proteja site-ul de mesaje abuzive, în baza interesului nostru legitim;</li>
             <li>pentru a respecta obligațiile legale, de exemplu cele contabile;</li>
-            <li>pentru a îmbunătăți site-ul, numai cu acordul dumneavoastră.</li>
+            <li>pentru a număra vizitele, fără a vă identifica, în baza interesului nostru legitim;</li>
+            <li>pentru a analiza în detaliu utilizarea site-ului, numai cu acordul dumneavoastră.</li>
           </ul>
           <p>Nu vindem datele dumneavoastră și nu le folosim pentru publicitate.</p>
         </Section>
@@ -91,6 +92,11 @@ export default function PrivacyPage() {
             .
           </p>
           <p>
+            <strong>Statistici fără module cookie.</strong> Cu ajutorul Cloudflare Web Analytics vedem câte vizite are
+            site-ul, ce pagini sunt deschise, de pe ce site ați ajuns la noi, țara și tipul dispozitivului. Serviciul nu
+            folosește module cookie și nu vă urmărește pe alte site-uri.
+          </p>
+          <p>
             Site-ul funcționează la fel și fără modulele de analiză. Vă puteți modifica oricând opțiunea din{" "}
             <CookieSettingsButton className={link} />.
           </p>
@@ -99,7 +105,7 @@ export default function PrivacyPage() {
         <Section title="Cui transmitem datele">
           <p>
             Lucrăm cu furnizori care ne ajută să menținem site-ul și să comunicăm cu dumneavoastră: Cloudflare
-            (găzduire), Resend și Google (e-mail), WhatsApp (dacă ne scrieți acolo) și Microsoft (analiză, dacă v-ați dat
+            (găzduire și statistici), Resend și Google (e-mail), WhatsApp (dacă ne scrieți acolo) și Microsoft (analiză, dacă v-ați dat
             acordul). Unii dintre aceștia pot prelucra date și în afara Uniunii Europene, cu respectarea garanțiilor
             prevăzute de GDPR. Putem transmite date autorităților, dacă legea ne obligă.
           </p>

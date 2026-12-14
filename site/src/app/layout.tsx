@@ -58,6 +58,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CookieBanner />
         <JsonLd data={businessJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
+        {/* Cloudflare Web Analytics: cookieless, so it does not wait for consent. The token is public. */}
+        {process.env.NODE_ENV === "production" && (
+          <script
+            type="module"
+            src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon='{"token": "87b0a484a8104b16915e44b6f21a948f"}'
+          />
+        )}
       </body>
     </html>
   );
