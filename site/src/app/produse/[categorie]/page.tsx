@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { categories, getCategory, isCutout, productsIn } from "@/lib/products";
 import { CategoryTabs } from "@/components/CategoryTabs";
+import { PRICE_NOTE } from "@/lib/site";
 import { ProductCard } from "@/components/ProductCard";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CustomPlatter } from "@/components/CustomPlatter";
@@ -37,6 +38,7 @@ export default async function CategoryPage({ params }: Params) {
       />
       <h1 className="font-display mt-6 text-4xl font-semibold md:text-6xl">{c.name}</h1>
       <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{c.description}</p>
+      {productsIn(c.slug).some((p) => p.price) && <p className="mt-3 text-sm text-muted">{PRICE_NOTE}</p>}
       <div className="mt-8">
         <CategoryTabs current={c.slug} />
       </div>

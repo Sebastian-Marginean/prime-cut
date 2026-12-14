@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useReducedMotion } from "@/lib/useReducedMotion";
 import { ArrowsClockwise, PaperPlaneTilt, Shuffle, Trash, WhatsappLogo, X } from "@phosphor-icons/react";
 import { productsIn } from "@/lib/products";
-import { looks, shapes, CENTER, CUBES, PREFILL_EVENT, PREFILL_KEY, type Prefill } from "@/lib/platter";
+import { looks, shapes, CENTER, CUBES, EDGE, NOT_ON_PLATTER, PREFILL_EVENT, PREFILL_KEY, type Prefill } from "@/lib/platter";
 import { showWhatsapp, whatsappHref, WHATSAPP_MISSING } from "@/lib/site";
 import { ProductImage } from "@/components/ProductImage";
 
@@ -12,7 +12,7 @@ import { ProductImage } from "@/components/ProductImage";
   Custom platter builder. The board is drawn in SVG to match our real platters:
   glass plate with a beaded gold rim, ceafă in the middle, cheese slices fanned
   around it in stacked tiers, one fixed section of cubes of cheese aged 1 year,
-  and grapes + walnuts on the edge.
+  and candied apricots + walnuts on the edge.
 
   Everything is laid out on a circle of radius 200 and then stretched
   horizontally for the oval platters.
@@ -30,7 +30,9 @@ const GARNISH = 171;
 const OUTER = 150;
 const INNER = 68;
 
-const cheeses = productsIn("branzeturi");
+const cheeses = productsIn("branzeturi").filter((c) => !NOT_ON_PLATTER.has(c.slug));
+// Romanian puts "de" after numbers from 20 up: "10 persoane", "20 de persoane".
+const people = (n: number) => `${n} ${n < 20 ? "" : "de "}persoane`;
 const nameOf = (slug: string) => cheeses.find((c) => c.slug === slug)?.name ?? slug;
 
 const f = (n: number) => Math.round(n * 100) / 100;
@@ -91,7 +93,7 @@ async function snapshot(svg: SVGSVGElement, caption: string) {
 
 export function PlatterBuilder() {
   const reduce = useReducedMotion();
-  const [shapeIndex, setShapeIndex] = useState(1);
+  const [shapeIndex, setShapeIndex] = useState(0);
   const shape = shapes[shapeIndex];
   const [slots, setSlots] = useState<(string | null)[]>(() => [...shape.preset]);
   const [selected, setSelected] = useState<number | null>(null);
@@ -115,7 +117,12 @@ export function PlatterBuilder() {
   const changeShape = (i: number) => {
     setShapeIndex(i);
     setSelected(null);
-    setSlots((old) => Array.from({ length: shapes[i].slots }, (_, k) => old[k] ?? shapes[i].preset[k] ?? null));
+    // Keep what was chosen; fill the rest with preset cheeses not on the plate yet.
+    setSlots((old) => {
+      const kept = old.slice(0, shapes[i].slots);
+      const spare = shapes[i].preset.filter((slug) => !kept.includes(slug));
+      return Array.from({ length: shapes[i].slots }, (_, k) => kept[k] ?? spare.shift() ?? null);
+    });
   };
 
   const place = (slug: string, at?: number | null) => {
@@ -216,8 +223,8 @@ export function PlatterBuilder() {
   const counts = [...tally.entries()];
 
   const lines = counts.map(([slug, c]) => `- ${nameOf(slug)}${c > 1 ? ` (${c} secțiuni)` : ""}`);
-  const caption = `Platou ${shape.name.toLowerCase()} pentru ${shape.persons} persoane`;
-  const order = `Bună ziua! Aș dori un platou personalizat pentru ${shape.persons} persoane (${shape.name.toLowerCase()}, felii pe ${shape.tiers} etaje), cu:\n${lines.join("\n")}\n- ${CUBES}\n- ${CENTER[0].toUpperCase() + CENTER.slice(1)} în mijloc\n\nData la care am nevoie de el: `;
+  const caption = `Platou ${shape.name.toLowerCase()} pentru ${people(shape.persons)}`;
+  const order = `Bună ziua! Aș dori un platou personalizat pentru ${people(shape.persons)} (${shape.name.toLowerCase()}, felii pe ${shape.tiers} etaje), cu:\n${lines.join("\n")}\n- ${CUBES}\n- ${CENTER[0].toUpperCase() + CENTER.slice(1)} în mijloc\n- ${EDGE}\n\nData la care am nevoie de el: `;
   const whatsapp = whatsappHref(order);
 
   const send = async () => {
@@ -245,7 +252,7 @@ export function PlatterBuilder() {
     const count = Math.round(ellipseLength(GARNISH * s, GARNISH) / 34);
     return Array.from({ length: count }, (_, i) => {
       const a = (i / count) * Math.PI * 2 + 0.12;
-      return { x: f(GARNISH * s * Math.cos(a)), y: f(GARNISH * Math.sin(a)), a, grape: i % 3 !== 2 };
+      return { x: f(GARNISH * s * Math.cos(a)), y: f(GARNISH * Math.sin(a)), a, apricot: i % 3 !== 2 };
     });
   }, [s]);
   const beads = useMemo(() => {
@@ -287,10 +294,10 @@ export function PlatterBuilder() {
                 <stop offset="45%" stopColor="#d9a84e" />
                 <stop offset="100%" stopColor="#6e4a17" />
               </radialGradient>
-              <radialGradient id="pb-grape" cx="35%" cy="30%" r="75%">
-                <stop offset="0%" stopColor="#f1f7c4" />
-                <stop offset="55%" stopColor="#bcd168" />
-                <stop offset="100%" stopColor="#6f8a2a" />
+              <radialGradient id="pb-apricot" cx="38%" cy="32%" r="75%">
+                <stop offset="0%" stopColor="#ffc766" />
+                <stop offset="55%" stopColor="#f08c1e" />
+                <stop offset="100%" stopColor="#b4530c" />
               </radialGradient>
               <radialGradient id="pb-sheen" gradientUnits="userSpaceOnUse" cx="0" cy="0" r={OUTER}>
                 <stop offset="45%" stopColor="#000" stopOpacity="0.16" />
@@ -310,12 +317,19 @@ export function PlatterBuilder() {
               <circle key={i} cx={b.x} cy={b.y} r="3.4" fill="url(#pb-bead)" />
             ))}
 
-            {/* Garnish: grapes and walnuts around the rim */}
+            {/* Garnish: candied apricots and walnuts around the rim */}
             {garnish.map((g, i) =>
-              g.grape ? (
+              g.apricot ? (
                 <g key={i} transform={`translate(${g.x} ${g.y}) rotate(${f((g.a * 180) / Math.PI + 90)})`}>
-                  <ellipse rx="10.5" ry="8" fill="url(#pb-grape)" stroke="#5a7020" strokeOpacity="0.4" strokeWidth="0.6" />
-                  <ellipse cx="-3" cy="-2.5" rx="2.6" ry="1.6" fill="#fff" opacity="0.55" />
+                  <path
+                    d="M-11 0.5C-11-5-6-9 0-8.6C6.5-9 11.4-5 11 0.5C11 6 6 9 0.5 8.4C-5.5 9-11 6-11 0.5Z"
+                    fill="url(#pb-apricot)"
+                    stroke="#8a3f08"
+                    strokeOpacity="0.5"
+                    strokeWidth="0.6"
+                  />
+                  <path d="M-7.5 2.2C-3.5 4.4 3 4.2 7.5 1" stroke="#a84c0a" strokeOpacity="0.75" strokeWidth="1.1" strokeLinecap="round" fill="none" />
+                  <path d="M-6-3.4C-3.5-5.6 0.5-6 3.5-5.2" stroke="#fff0cf" strokeOpacity="0.75" strokeWidth="1.5" strokeLinecap="round" fill="none" />
                 </g>
               ) : (
                 <g key={i} transform={`translate(${g.x} ${g.y}) rotate(${f((g.a * 180) / Math.PI)})`}>
@@ -430,7 +444,7 @@ export function PlatterBuilder() {
       {/* Controls */}
       <div>
         <p className="text-sm font-semibold text-cream">1. Mărimea platoului</p>
-        <div role="radiogroup" aria-label="Mărimea platoului" className="mt-3 grid grid-cols-3 gap-2">
+        <div role="radiogroup" aria-label="Mărimea platoului" className="mt-3 grid grid-cols-2 gap-2">
           {shapes.map((sh, i) => (
             <button
               key={sh.persons}
@@ -447,7 +461,7 @@ export function PlatterBuilder() {
                 className={`block h-6 rounded-[50%] border-2 ${i === shapeIndex ? "border-ember" : "border-cream/40"}`}
                 style={{ width: `${1.5 * sh.stretch}rem` }}
               />
-              <span className="text-sm font-semibold tabular-nums">{sh.persons} persoane</span>
+              <span className="text-sm font-semibold tabular-nums">{people(sh.persons)}</span>
               <span className="text-xs text-muted">
                 {sh.name}, {sh.tiers} etaje
               </span>
@@ -549,9 +563,9 @@ export function PlatterBuilder() {
             <p className="mt-3 text-sm text-muted">Încă nu ai ales nicio brânză.</p>
           )}
           <p className="mt-4 border-t border-line pt-4 text-sm leading-relaxed text-muted">
-            Pentru {shape.persons} persoane, cu feliile așezate pe {shape.tiers} etaje. Pe lângă brânzeturile alese
-            punem un compartiment de cubulețe de brânză maturată 1 an, ceafă în mijloc, iar pe margine struguri și
-            nuci, ca la platourile noastre clasice.
+            Pentru {people(shape.persons)}, cu feliile așezate pe {shape.tiers} etaje. Pe lângă brânzeturile alese
+            punem un compartiment de cubulețe de brânză maturată 1 an, ceafă în mijloc, iar pe margine caise
+            confiate și nuci.
           </p>
           <button
             type="button"

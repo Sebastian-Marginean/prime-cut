@@ -1,5 +1,5 @@
 // Data for the custom platter builder: how each cheese looks as a slice, and
-// the three platter shapes we sell. Colors are sampled from the product photos.
+// the two platter shapes to build on. Colors are sampled from the product photos.
 
 export type Look = { paste: string; speck: string[]; rind: string };
 
@@ -24,6 +24,17 @@ export const looks: Record<string, Look> = {
   "tricolore-capra-si-vaca": { paste: "#ece5cc", speck: ["#c8502a", "#6f9a3c"], rind: "#2b2b2b" },
 };
 
+// Cheeses we sell but don't put on custom platters. They stay in the catalogue.
+export const NOT_ON_PLATTER = new Set([
+  "gouda-piper-negru",
+  "gouda-chimion",
+  "gouda-usturoi",
+  "gouda-jalapeno",
+  "gouda-masline-si-rosii",
+  "branza-de-capra-maturata",
+  "branza-de-capra-mild",
+]);
+
 export type Shape = {
   persons: number;
   name: string;
@@ -38,36 +49,29 @@ export type Shape = {
 };
 
 // Every platter also has one fixed section of cubes of cheese aged 1 year,
-// and ceafă in the middle.
+// ceafă in the middle, and candied apricots and walnuts on the edge.
 export const CUBES = "Cubulețe de brânză maturată 1 an";
 export const CENTER = "ceafă";
+export const EDGE = "Caise confiate și nuci pe margine";
 
 export const shapes: Shape[] = [
-  {
-    persons: 6,
-    name: "Rotund",
-    stretch: 1,
-    slots: 5,
-    tiers: 2,
-    preset: ["gouda-pesto-verde", "gouda-chili-rosu", "gouda-chimion", "gouda-lavanda", "gouda-lamaie-neagra"],
-  },
   {
     persons: 10,
     name: "Rotund",
     stretch: 1,
     slots: 5,
     tiers: 3,
-    preset: ["gouda-lavanda", "gouda-jalapeno", "gouda-pesto-rosu", "gouda-pesto-verde", "gouda-lamaie-neagra"],
+    preset: ["gouda-lavanda", "gouda-mustar", "gouda-pesto-rosu", "gouda-pesto-verde", "gouda-lamaie-neagra"],
   },
   {
-    persons: 16,
+    persons: 20,
     name: "Oval",
     stretch: 1.55,
-    slots: 9,
+    slots: 6,
     tiers: 2,
     preset: [
-      "gouda-chimion", "gouda-chili-rosu", "gouda-mustar", "gouda-lamaie-neagra", "gouda-pesto-verde",
-      "gouda-masline-si-rosii", "gouda-trufe-negre", "gouda-lavanda", "gouda-ierburi-de-gradina",
+      "gouda-chili-rosu", "gouda-mustar", "gouda-lamaie-neagra", "gouda-pesto-verde", "gouda-trufe-negre",
+      "gouda-lavanda",
     ],
   },
 ];

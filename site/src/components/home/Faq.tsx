@@ -42,7 +42,7 @@ const faqs: { q: string; a: ReactNode }[] = [
         <Link href="/produse/platouri/" className={link}>
           platou pentru 6, 10 sau 16 persoane
         </Link>{" "}
-        sau îți compui singur platoul din cele 18 sortimente de brânză, apoi ne trimiți cererea. Platourile se
+        sau îți compui singur platoul din 11 sortimente de brânză, apoi ne trimiți cererea. Platourile se
         pregătesc la comandă, cu cel puțin o zi înainte.
       </>
     ),
@@ -69,7 +69,7 @@ const faqs: { q: string; a: ReactNode }[] = [
         <Link href="/#contact" className={link}>
           formularul de contact
         </Link>
-        . Programul este {site.hours.map((h) => `${h.days.toLowerCase()} ${h.time}`).join(", ")}.
+        . Comenzile se ridică personal de la sediul nostru din Blaj, nu facem livrări. Programul este {site.hours.map((h) => `${h.days.toLowerCase()} ${h.time}`).join(", ")}.
       </>
     ),
   },

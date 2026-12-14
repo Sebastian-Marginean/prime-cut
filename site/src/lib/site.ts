@@ -3,6 +3,11 @@
 export const site = {
   name: "Prime Cut Meat",
   legalName: "PRIME CUT MEAT SRL",
+  // Obligatorii pe site (Legea 365/2002 art. 5, Legea 31/1990 art. 74). Apar în
+  // footer și la Confidențialitate imediat ce sunt completate.
+  cui: "54224198", // se scrie cu "RO" în față dacă firma e plătitoare de TVA
+  regCom: "J2026016371002",
+  capital: "", // TODO: ex. "200 lei"
   url: "https://primecut.ro",
   description:
     "Carne de vită maturată 14-21 de zile, brânzeturi olandeze și platouri pregătite la comandă.",
@@ -35,6 +40,20 @@ export const fullAddress = [site.address, site.city, site.county && `jud. ${site
 export const mapsHref = fullAddress
   ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${site.name}, ${fullAddress}`)}`
   : "";
+
+// "PRIME CUT MEAT SRL · CUI ... · Reg. Com. ... · Capital social ...".
+export const companyLine = [
+  site.legalName,
+  site.cui && `CUI ${site.cui}`,
+  site.regCom && `Reg. Com. ${site.regCom}`,
+  site.capital && `Capital social ${site.capital}`,
+  fullAddress && `Sediu: ${fullAddress}`,
+]
+  .filter(Boolean)
+  .join(" · ");
+
+// Shown next to prices. TODO: adaugă "Prețurile includ TVA." după confirmarea contabilului.
+export const PRICE_NOTE = "Produsele se pregătesc la comandă și se ridică personal de la sediul nostru din Blaj.";
 
 export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, "")}`;
 

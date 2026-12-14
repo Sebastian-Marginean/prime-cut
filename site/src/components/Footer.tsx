@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { ArrowUpRight, FacebookLogo, InstagramLogo, WhatsappLogo } from "@phosphor-icons/react/dist/ssr";
+import { CookieSettingsButton } from "@/components/CookieBanner";
 import { categories } from "@/lib/products";
-import { fullAddress, mapsHref, showWhatsapp, site, telHref, whatsappHref, WHATSAPP_MISSING } from "@/lib/site";
+import { companyLine, fullAddress, mapsHref, showWhatsapp, site, telHref, whatsappHref, WHATSAPP_MISSING } from "@/lib/site";
 
 const explore = [
   { href: "/#maturare", label: "Cum maturăm carnea" },
@@ -16,6 +17,11 @@ const socials = [
     ? [{ href: whatsappHref() || "#contact", label: "WhatsApp", handle: "Scrie-ne direct", Icon: WhatsappLogo }]
     : []),
 ].filter((s) => s.href);
+const pictograms = [
+  { href: "https://reclamatiisal.anpc.ro", img: "/img/anpc-sal.webp", alt: "ANPC: soluționarea alternativă a litigiilor" },
+  // The EU's own platform closed in July 2025; this is the portal that replaced it.
+  { href: "https://consumer-redress.ec.europa.eu/index_ro", img: "/img/sol.webp", alt: "Soluționarea online a litigiilor" },
+];
 const isExternal = (href: string) => href.startsWith("http");
 
 const link = "transition-colors duration-200 hover:text-ember";
@@ -150,11 +156,33 @@ export function Footer() {
           </div>
         </div>
 
+        {/* Company details and consumer pictograms, required on any site that
+            advertises or takes orders (SAL: Ordin ANPC 449/2022, 250x50 px). */}
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 border-t border-line px-4 py-8 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+          <p className="text-sm text-muted">{companyLine}</p>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            {pictograms.map((p) => (
+              <a key={p.href} href={p.href} target="_blank" rel="noopener noreferrer">
+                <img src={p.img} alt={p.alt} width={250} height={50} loading="lazy" className="h-[50px] w-[250px]" />
+              </a>
+            ))}
+          </div>
+        </div>
+
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 pb-8 text-xs text-muted/70 sm:px-6">
           <p>© {year} {site.legalName}. Toate drepturile rezervate.</p>
-          <a href="#continut" className={link}>
-            Înapoi sus ↑
-          </a>
+          <div className="flex flex-wrap gap-x-6 gap-y-2">
+            <Link href="/confidentialitate/" className={link}>
+              Politica de confidențialitate
+            </Link>
+            <CookieSettingsButton className={`cursor-pointer ${link}`} />
+            <a href="https://www.anpc.ro" target="_blank" rel="noopener noreferrer" className={link}>
+              ANPC
+            </a>
+            <a href="#continut" className={link}>
+              Înapoi sus ↑
+            </a>
+          </div>
         </div>
 
         {/* Oversized wordmark, cropped by the bottom edge. */}

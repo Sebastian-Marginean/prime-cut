@@ -86,6 +86,12 @@ body::before {
   }
 }
 
+/* Cookie question open: the page behind it doesn't scroll (or jump sideways). */
+html:has(dialog:modal) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
 ::selection {
   background: rgb(233 165 75 / 0.35);
 }

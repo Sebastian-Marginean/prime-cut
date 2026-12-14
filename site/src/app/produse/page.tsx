@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { categories, productsIn } from "@/lib/products";
 import { CategoryTabs } from "@/components/CategoryTabs";
+import { PRICE_NOTE } from "@/lib/site";
 import { ProductCard } from "@/components/ProductCard";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 
@@ -17,6 +18,7 @@ export default function ProductsPage() {
     <div className="mx-auto max-w-7xl px-4 pb-12 pt-32 sm:px-6 md:pt-40">
       <Breadcrumbs items={[{ name: "Produse", href: "/produse/" }]} />
       <h1 className="font-display mt-6 text-4xl font-semibold md:text-6xl">Produse</h1>
+      <p className="mt-5 text-muted">{PRICE_NOTE}</p>
       <div className="mt-8">
         <CategoryTabs />
       </div>

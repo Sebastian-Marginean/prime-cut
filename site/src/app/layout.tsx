@@ -3,6 +3,7 @@ import { Archivo } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { WhatsappButton } from "@/components/WhatsappButton";
+import { CookieBanner } from "@/components/CookieBanner";
 import { site } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
 import { businessJsonLd, inCity, websiteJsonLd } from "@/lib/seo";
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="continut">{children}</main>
         <Footer />
         <WhatsappButton />
+        <CookieBanner />
         <JsonLd data={businessJsonLd()} />
         <JsonLd data={websiteJsonLd()} />
       </body>

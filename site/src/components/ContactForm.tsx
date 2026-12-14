@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { CheckCircle, Clock, PaperPlaneTilt, WarningCircle, X } from "@phosphor-icons/react";
 import { contactEndpoint, site } from "@/lib/site";
@@ -145,7 +146,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={submit} className="grid gap-5 sm:grid-cols-2">
+    <form onSubmit={submit} data-clarity-mask="True" className="grid gap-5 sm:grid-cols-2">
       <h3 className="font-display text-2xl font-semibold sm:col-span-2">Scrie-ne un mesaj</h3>
 
       <input type="text" name="_honey" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
@@ -235,7 +236,10 @@ export function ContactForm() {
 
       <div className="flex flex-wrap items-center justify-between gap-4 sm:col-span-2">
         <p className="max-w-xs text-xs leading-relaxed text-muted">
-          Folosim datele doar ca să îți răspundem la mesaj.
+          Datele transmise sunt folosite doar pentru a răspunde solicitării dumneavoastră.{" "}
+          <Link href="/confidentialitate/" className="underline underline-offset-4 transition-colors hover:text-ember">
+            Politica de confidențialitate
+          </Link>
         </p>
         <button
           type="submit"

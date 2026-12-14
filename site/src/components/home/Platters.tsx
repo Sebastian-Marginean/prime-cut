@@ -74,7 +74,7 @@ export function Platters() {
           >
             <span>
               <span className="block font-semibold">Vrei alte brânzeturi?</span>
-              <span className="mt-1 block text-sm text-muted">Compune-ți singur platoul, din cele 18 sortimente.</span>
+              <span className="mt-1 block text-sm text-muted">Compune-ți singur platoul, din 11 sortimente.</span>
             </span>
             <span aria-hidden className="text-xl text-ember">→</span>
           </a>
